@@ -1,0 +1,60 @@
+========================================
+VMware 共享文件夹挂载说明
+========================================
+
+由于需要 sudo 权限,请手动运行以下命令来挂载共享文件夹:
+
+方法1: 使用自动脚本(推荐)
+--------------------------
+cd scripts/
+sudo bash mount_shared_folder.sh
+
+脚本会自动:
+✅ 检测 VMware Tools
+✅ 检测共享文件夹
+✅ 挂载到 /mnt/hgfs
+✅ 询问是否创建桌面快捷方式
+✅ 询问是否配置开机自动挂载
+
+
+方法2: 手动挂载
+--------------------------
+# 1. 创建挂载点
+sudo mkdir -p /mnt/hgfs
+
+# 2. 挂载共享文件夹
+sudo /usr/bin/vmhgfs-fuse .host:/ /mnt/hgfs -o subtype=vmhgfs-fuse,allow_other
+
+# 3. 查看共享文件夹
+ls -lh /mnt/hgfs/
+
+# 4. 在桌面创建快捷方式
+ln -s /mnt/hgfs ~/桌面/共享文件夹
+
+
+前置条件:
+--------------------------
+1. 确保已安装 VMware Tools:
+   sudo apt install open-vm-tools open-vm-tools-desktop
+
+2. 在 VMware 中配置共享文件夹:
+   虚拟机 → 设置 → 选项 → 共享文件夹
+   添加你想共享的文件夹(例如: Desktop, Documents 等)
+
+
+验证:
+--------------------------
+# 检查共享文件夹列表
+vmware-hgfsclient
+
+# 检查挂载状态
+mount | grep hgfs
+
+# 访问共享文件夹
+cd /mnt/hgfs
+
+
+========================================
+详细说明请查看: scripts/README.md
+========================================
+
