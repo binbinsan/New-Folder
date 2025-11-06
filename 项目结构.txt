@@ -1,0 +1,63 @@
+Ubuntu 22.04 VMware 虚拟机优化工具
+=====================================
+
+📁 项目结构
+-----------
+New Folder/
+├── 📄 README.md                          # 项目主说明文档
+├── 📄 挂载共享文件夹说明.txt              # 快速挂载说明
+│
+├── 📂 scripts/                           # 脚本目录
+│   ├── 📄 README.md                      # 脚本详细说明
+│   ├── 🔧 optimize_ubuntu_vm.sh          # 虚拟机优化脚本(14步)
+│   └── 🔧 mount_shared_folder.sh         # 共享文件夹挂载脚本
+│
+├── 📂 docs/                              # 文档目录
+│   ├── 📄 vmware_optimization_guide.md   # 优化指南
+│   └── 📄 更新说明.md                     # 更新日志
+│
+├── 📂 packages/                          # 软件包(不提交Git)
+│   ├── 📦 ATM_1.3.1_amd64.deb
+│   ├── 📦 Clash.Verge_2.4.2_amd64.deb
+│   ├── 📦 code_1.105.1-1760482543_amd64.deb
+│   └── 📦 sogoupinyin_4.2.1.145_amd64.deb
+│
+└── �� plugins/                           # 插件(不提交Git)
+    └── 📦 augment.vscode-augment-0.627.0-triple.vsix
+
+
+🚀 快速使用
+-----------
+1. 优化虚拟机:
+   cd scripts/
+   sudo bash optimize_ubuntu_vm.sh
+   sudo reboot
+
+2. 挂载共享文件夹:
+   cd scripts/
+   sudo bash mount_shared_folder.sh
+
+
+📊 文件统计
+-----------
+- 脚本文件: 2 个
+- 文档文件: 5 个
+- 软件包: 4 个 (255MB)
+- 插件: 1 个 (18MB)
+
+
+�� Git 管理
+-----------
+- 已提交: 脚本和文档
+- 已忽略: 软件包和插件
+- 提交数: 4 次
+- 分支: master
+
+
+✅ 已完成
+-----------
+✓ Git 仓库初始化
+✓ 用户配置 (binbinubuntu22)
+✓ 项目文件夹整理
+✓ 创建挂载脚本
+✓ 完善文档说明
