@@ -2,29 +2,42 @@
 
 一个专为 Ubuntu 22.04 VMware 虚拟机设计的自动化优化脚本,基于 2025 年最新最佳实践。
 
-## 📦 项目内容
+## 📦 项目结构
 
-### 核心文件
-- `optimize_ubuntu_vm.sh` - 主优化脚本(14步全面优化)
-- `vmware_optimization_guide.md` - 详细优化指南
-- `更新说明.md` - 最新更新说明
-
-### 软件包(不包含在Git仓库中)
-项目目录可能包含以下软件包,但它们不会被提交到Git:
-- `sogoupinyin_4.2.1.145_amd64.deb` - 搜狗拼音输入法
-- `code_1.105.1-1760482543_amd64.deb` - VS Code
-- `Clash.Verge_2.4.2_amd64.deb` - Clash Verge
-- `ATM_1.3.1_amd64.deb` - ATM
-- `augment.vscode-augment-0.627.0-triple.vsix` - Augment VS Code 插件
+```
+.
+├── README.md                    # 项目说明
+├── scripts/                     # 脚本目录
+│   ├── optimize_ubuntu_vm.sh   # 虚拟机优化脚本
+│   ├── mount_shared_folder.sh  # 共享文件夹挂载脚本
+│   └── README.md               # 脚本使用说明
+├── docs/                        # 文档目录
+│   ├── vmware_optimization_guide.md  # 优化指南
+│   └── 更新说明.md              # 更新日志
+├── packages/                    # 软件包目录(不提交到Git)
+│   ├── sogoupinyin_*.deb       # 搜狗拼音
+│   ├── code_*.deb              # VS Code
+│   ├── Clash.Verge_*.deb       # Clash Verge
+│   └── ATM_*.deb               # ATM
+└── plugins/                     # 插件目录(不提交到Git)
+    └── augment.vscode-augment-*.vsix
+```
 
 ## 🚀 快速开始
 
-### 1. 运行优化脚本
+### 1. 运行虚拟机优化脚本
 ```bash
+cd scripts/
 sudo bash optimize_ubuntu_vm.sh
 ```
 
-### 2. 重启系统
+### 2. 挂载共享文件夹(可选)
+```bash
+cd scripts/
+sudo bash mount_shared_folder.sh
+```
+
+### 3. 重启系统
 ```bash
 sudo reboot
 ```
@@ -57,6 +70,11 @@ sudo reboot
 - ✅ 清理系统垃圾
 - ✅ 优化 Snap 包管理
 - ✅ 安装必备工具(htop、iotop 等)
+
+### 共享文件夹
+- ✅ 自动挂载 VMware 共享文件夹
+- ✅ 桌面快捷方式创建
+- ✅ 开机自动挂载配置
 
 ## 📊 优化步骤(14步)
 
